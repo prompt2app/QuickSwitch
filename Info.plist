@@ -23,8 +23,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>QuickSwitch 需要访问蓝牙来打开或关闭蓝牙。</string>
+	<string>QuickSwitch（开关栏）需要访问蓝牙来打开或关闭蓝牙。</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>QuickSwitch 需要控制“系统事件”来切换深色模式和静音。</string>
+	<string>QuickSwitch（开关栏）需要控制“系统事件”来切换深色模式和静音。</string>
 </dict>
 </plist>

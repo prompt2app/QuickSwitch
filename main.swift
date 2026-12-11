@@ -294,7 +294,7 @@ final class Updater {
         guard isNewerVersion(r.version, than: current) else {
             available = nil
             onChange?()
-            if manual { message(tr("已是最新版本", "You're up to date", "最新バージョンです"), "QuickSwitch \(current)") }
+            if manual { message(tr("已是最新版本", "You're up to date", "最新バージョンです"), tr("QuickSwitch 开关栏 \(current)", "QuickSwitch \(current)", "QuickSwitch \(current)")) }
             return
         }
         available = UserDefaults.standard.string(forKey: skipKey) == r.version && !manual ? nil : r
@@ -503,7 +503,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         feedback.target = self
         menu.addItem(feedback)
 
-        let quit = NSMenuItem(title: "退出 QuickSwitch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = NSMenuItem(title: tr("退出 QuickSwitch 开关栏", "Quit QuickSwitch", "QuickSwitch を終了"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
     }
 
@@ -700,7 +700,7 @@ final class ScreenCleaner {
     private func updateHint(blocked: Bool) {
         var text = "屏幕清洁中 · 按住 Esc \(Int(holdSeconds)) 秒退出 · \(remaining) 秒后自动退出"
         if !blocked {
-            text += "\n未获得「辅助功能」权限，键盘鼠标可能无法完全屏蔽，请在 系统设置 → 隐私与安全性 → 辅助功能 中允许 QuickSwitch"
+            text += "\n未获得「辅助功能」权限，键盘鼠标可能无法完全屏蔽，请在 系统设置 → 隐私与安全性 → 辅助功能 中允许 QuickSwitch（开关栏）"
         }
         hintLabels.forEach {
             $0.stringValue = text
