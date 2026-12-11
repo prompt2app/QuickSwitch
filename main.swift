@@ -498,6 +498,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         check.target = self
         menu.addItem(check)
 
+        let feedback = NSMenuItem(title: tr("反馈问题…", "Send Feedback…", "フィードバックを送る…"),
+                                  action: #selector(sendFeedback), keyEquivalent: "")
+        feedback.target = self
+        menu.addItem(feedback)
+
         let quit = NSMenuItem(title: "退出 QuickSwitch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
     }
@@ -513,6 +518,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func checkForUpdates() {
         updater.check(manual: true)
+    }
+
+    @objc private func sendFeedback() {
+        P2AFeedback.open(app: "quickswitch", version: updater.current, lang: uiLang)
     }
 
     @objc private func toggleLogin(_ sender: NSMenuItem) {
