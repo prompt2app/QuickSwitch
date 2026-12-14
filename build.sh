@@ -8,6 +8,8 @@ cd "$(dirname "$0")"
 APP="build/QuickSwitch.app"
 rm -rf build
 mkdir -p "$APP/Contents/MacOS"
+# 让 Spotlight 不索引编译产物，避免搜索里出现重复的 QuickSwitch.app
+touch build/.metadata_never_index
 
 swiftc -O -swift-version 5 main.swift P2AFeedback.swift -o "$APP/Contents/MacOS/QuickSwitch"
 cp Info.plist "$APP/Contents/Info.plist"
